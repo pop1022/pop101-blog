@@ -1,0 +1,20 @@
+{
+  "name": "pop101",
+  "short_name": "pop101",
+  "description": "pop101 的个人技术博客 —— 记录 AI 工具、开源项目与各种折腾。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#9C4221",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

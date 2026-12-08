@@ -1,0 +1,9 @@
+# 允许所有爬虫抓取全站
+User-agent: *
+Allow: /
+
+# 网页后台不进搜索
+Disallow: /admin/
+
+# Sitemap 索引（构建时由 scripts/finalize.py 生成）
+Sitemap: https://pop101.top/sitemap-index.xml

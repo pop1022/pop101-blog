@@ -1,0 +1,57 @@
+# pop101 静态站。构建命令见 Makefile / scripts/build.sh。
+base_url = "https://pop101.top"
+title = "pop101"
+description = "pop101 的个人技术博客 —— 记录 AI 工具、开源项目与各种折腾过程中踩过的坑和学到的东西。"
+author = "pop101"
+default_language = "zh-cn"
+output_dir = "dist"
+compile_sass = false
+minify_html = true
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+generate_sitemap = false
+generate_robots_txt = false
+build_search_index = false
+
+taxonomies = [
+  { name = "tags", feed = false },
+  { name = "categories", feed = false },
+]
+
+[markdown]
+render_emoji = false
+external_links_target_blank = true
+external_links_no_follow = false
+external_links_no_referrer = false
+external_links_external = false
+smart_punctuation = false
+lazy_async_image = true
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "rose-pine-dawn"
+dark_theme = "rose-pine-moon"
+add_color_scheme = false
+
+[slugify]
+paths = "on"
+taxonomies = "safe"
+anchors = "safe"
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+[extra]
+email = "563052637@qq.com"
+github = "https://github.com/pop1022"
+kicker = "个人技术博客"
+tagline = "记录踩过的坑，和学到的东西"
+intro = "一名在南宁读大四的学生，正在做毕设，也在为 2027 年考研打基础；痴迷 AI 工具、开源项目和各种折腾，这个博客用来记录我踩过的坑和学到的东西。"
+footer = "© 2026 pop101 · 用 Zola 构建"
+points = [
+  "大四在读，白天毕设，晚上折腾。",
+  "关注大模型、AI 编程工具、自托管与家庭网络。",
+  "坚信好东西要自己搭一遍才算懂。",
+  "本站所有文章均为个人记录，不保证正确，欢迎指正。",
+]

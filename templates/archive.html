@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block og_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block twitter_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block twitter_description %}{{ page.description }}{% endblock %}
+{% block image_alt %}{{ page.title }}{% endblock %}
+
+{% block content %}
+{% set posts_section = get_section(path="posts/_index.md") %}
+{% set posts = posts_section.pages %}
+<div class="container-page py-10 sm:py-14">
+  <header class="mb-8 sm:mb-10">
+    <h1 class="page-heading">归档</h1>
+    <p class="page-sub">共 {{ posts | length }} 篇文章，按年、月分组。</p>
+  </header>
+  {% if posts | length == 0 %}
+  <p class="card p-8 text-center" style="color: var(--color-text-muted);">还没有已发布的文章。</p>
+  {% else %}
+  <div class="flex flex-col gap-10">
+    {% set_global open_year = false %}
+    {% set_global open_month = false %}
+    {% set_global year = "" %}
+    {% set_global month = "" %}
+    {% for page in posts %}
+      {% set y = page.year %}
+      {% set m = page.month %}
+      {% if y != year %}
+        {% if open_month %}</ul></div>{% set_global open_month = false %}{% endif %}
+        {% if open_year %}</div></section>{% set_global open_year = false %}{% endif %}
+        {% set_global ycount = 0 %}
+        {% for p in posts %}
+          {% if p.year == y %}{% set_global ycount = ycount + 1 %}{% endif %}
+        {% endfor %}
+        <section aria-labelledby="year-{{ y }}">
+          <h2 id="year-{{ y }}" class="mb-4 flex items-baseline gap-3 text-xl font-bold tracking-tight sm:text-2xl">
+            <span>{{ y }} 年</span>
+            <span class="text-sm font-normal" style="color: var(--color-text-subtle);">{{ ycount }} 篇</span>
+          </h2>
+          <div class="flex flex-col gap-6">
+        {% set_global year = y %}
+        {% set_global month = "" %}
+        {% set_global open_year = true %}
+      {% endif %}
+      {% if m != month %}
+        {% if open_month %}</ul></div>{% endif %}
+        <div class="flex flex-col gap-2 sm:flex-row sm:gap-6">
+          <h3 class="shrink-0 text-sm font-semibold sm:w-20 sm:pt-1" style="color: var(--color-text-muted);">{{ m }} 月</h3>
+          <ul class="flex flex-1 flex-col divide-y" style="border-color: var(--color-border);">
+        {% set_global month = m %}
+        {% set_global open_month = true %}
+      {% endif %}
+      <li class="py-2.5 first:pt-0 last:pb-0">
+        <a href="{{ page.path }}" class="group flex flex-col gap-1 no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <span class="font-medium transition-colors group-hover:underline" style="color: var(--color-text);">{{ page.title }}</span>
+          <time class="shrink-0 text-sm tabular-nums" style="color: var(--color-text-subtle);" datetime="{{ page.date }}T00:00:00.000Z">{{ m }} 月 {{ page.day }} 日</time>
+        </a>
+      </li>
+    {% endfor %}
+    {% if open_month %}</ul></div>{% endif %}
+    {% if open_year %}</div></section>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

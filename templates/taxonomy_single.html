@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{% if taxonomy.name == "tags" %}标签：{{ term.name }}{% else %}分类：{{ term.name }}{% endif %} · {{ config.title }}{% endblock %}
+{% block og_title %}{% if taxonomy.name == "tags" %}标签：{{ term.name }}{% else %}分类：{{ term.name }}{% endif %} · {{ config.title }}{% endblock %}
+{% block twitter_title %}{% if taxonomy.name == "tags" %}标签：{{ term.name }}{% else %}分类：{{ term.name }}{% endif %} · {{ config.title }}{% endblock %}
+{% block description %}pop101 博客中{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %}为「{{ term.name }}」的全部文章。{% endblock %}
+{% block og_description %}pop101 博客中{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %}为「{{ term.name }}」的全部文章。{% endblock %}
+{% block twitter_description %}pop101 博客中{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %}为「{{ term.name }}」的全部文章。{% endblock %}
+{% block image_alt %}{% if taxonomy.name == "tags" %}标签：{{ term.name }}{% else %}分类：{{ term.name }}{% endif %}{% endblock %}
+
+{% block content %}
+{% set pages = term.pages | sort(attribute="date") | reverse %}
+<div class="container-page py-10 sm:py-14">
+  <header class="mb-8 sm:mb-10">
+    <p class="mb-2 text-sm" style="color: var(--color-text-subtle);">
+      {% if taxonomy.name == "tags" %}
+      <a href="/tags/" class="no-underline">标签</a> / {{ term.name }}
+      {% else %}
+      <a href="/categories/" class="no-underline">分类</a> / {{ term.name }}
+      {% endif %}
+    </p>
+    {% if taxonomy.name == "tags" %}
+    <h1 class="page-heading flex items-baseline gap-2"><span aria-hidden="true" class="opacity-50">#</span>{{ term.name }}</h1>
+    {% else %}
+    <h1 class="page-heading">{{ term.name }}</h1>
+    {% endif %}
+    <p class="page-sub">共 {{ pages | length }} 篇文章。</p>
+  </header>
+  {% if pages | length == 0 %}
+  <p class="card p-8 text-center" style="color: var(--color-text-muted);">这个{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %}下还没有文章。</p>
+  {% else %}
+  <div class="flex flex-col gap-4">
+    {% for page in pages %}
+    {{ <post_card page={page} /> }}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if taxonomy.name == "tags" %}
+  <div class="mt-10">
+    <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider" style="color: var(--color-text-subtle);">全部标签</h2>
+    {% set_global seen = "" %}
+    <ul class="flex flex-wrap items-center gap-1.5" aria-label="标签">
+      {% for page in pages %}
+        {% set tags = page.taxonomies?.tags %}
+          {% if tags %}
+          {% for tag in tags %}
+            {% set marker = "|" ~ tag ~ "|" %}
+            {% if seen is not containing(pat=marker) %}
+            <li><a href="/tags/{{ tag }}/" class="tag-pill no-underline{% if tag == term.name %} is-current{% endif %}"{% if tag == term.name %} aria-current="page"{% endif %}><span aria-hidden="true" class="opacity-60">#</span>{{ tag }}</a></li>
+            {% set_global seen = seen ~ marker %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

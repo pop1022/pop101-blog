@@ -1,0 +1,58 @@
+# 推送即部署：main 分支有提交时，在 GitHub 上构建，再用 EdgeOne CLI 发布。
+#
+# 启用前在仓库 Settings 里做两件事：
+#   Secrets  -> EDGEONE_TOKEN   （腾讯云 EdgeOne 控制台的 API Token，CLI 非交互登录用）
+#   Secrets  -> 不需要 GitHub token，Actions 自带的够用
+# 然后在 EdgeOne 控制台确认项目名是 pop101-blog、节点在海外。
+#
+# 不想用自动部署就删掉这个文件，本机构建 + 手动 deploy 一样能发。
+
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装构建依赖
+        run: python -m pip install --upgrade pip pillow 'fonttools[woff]'
+
+      - name: 构建
+        run: bash scripts/build.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 登录 EdgeOne
+        env:
+          EDGEONE_TOKEN: ${{ secrets.EDGEONE_TOKEN }}
+        run: |
+          if [ -z "$EDGEONE_TOKEN" ]; then
+            echo "缺少 EDGEONE_TOKEN，跳过部署" >&2
+            exit 1
+          fi
+          npx -y edgeone@1 login -t "$EDGEONE_TOKEN"
+
+      - name: 发布到 EdgeOne
+        run: |
+          npx -y edgeone@1 makers deploy dist \
+            -n pop101-blog -a overseas -e production \
+            --skip-ai-gateway-sync --json

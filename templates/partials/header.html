@@ -1,0 +1,57 @@
+<header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--color-bg) 82%, transparent); border-color: var(--color-border);">
+  <div class="container-page flex h-16 items-center justify-between gap-3">
+    <a href="/" class="site-wordmark shrink-0 no-underline" style="color: var(--color-text);">pop101</a>
+    <nav aria-label="主导航" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {% set_global nav_on = false %}
+        {% if current_path is defined and current_path == "/" %}{% set_global nav_on = true %}{% endif %}
+        <li><a href="/" {% if nav_on %}aria-current="page" {% endif %}class="rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">首页</a></li>
+        {% set_global nav_on = false %}
+        {% if current_path is defined and current_path is starting_with(pat="/archive/") %}{% set_global nav_on = true %}{% endif %}
+        <li><a href="/archive/" {% if nav_on %}aria-current="page" {% endif %}class="rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">归档</a></li>
+        {% set_global nav_on = false %}
+        {% if current_path is defined and current_path is starting_with(pat="/tags/") %}{% set_global nav_on = true %}{% endif %}
+        <li><a href="/tags/" {% if nav_on %}aria-current="page" {% endif %}class="rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">标签</a></li>
+        {% set_global nav_on = false %}
+        {% if current_path is defined and current_path is starting_with(pat="/categories/") %}{% set_global nav_on = true %}{% endif %}
+        <li><a href="/categories/" {% if nav_on %}aria-current="page" {% endif %}class="rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">分类</a></li>
+        {% set_global nav_on = false %}
+        {% if current_path is defined and current_path is starting_with(pat="/about/") %}{% set_global nav_on = true %}{% endif %}
+        <li><a href="/about/" {% if nav_on %}aria-current="page" {% endif %}class="rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">关于</a></li>
+      </ul>
+    </nav>
+    <div class="flex shrink-0 items-center gap-1">
+      <button type="button" id="search-open" class="search-btn" aria-label="搜索文章" aria-keyshortcuts="Control+K /" title="搜索文章（Ctrl+K 或 /）">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <span class="search-btn-text">搜索</span>
+        <kbd class="search-btn-kbd">Ctrl K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="grid h-9 w-9 place-items-center rounded-lg transition-colors" style="color: var(--color-text-muted);" aria-label="切换深色或浅色主题" title="切换深色 / 浅色">
+        <svg class="icon-sun hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button type="button" id="mobile-nav-toggle" class="grid h-9 w-9 place-items-center rounded-lg md:hidden" style="color: var(--color-text-muted);" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="icon-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="icon-close hidden" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" aria-label="移动端导航" class="hidden border-t md:hidden" style="border-color: var(--color-border); background-color: var(--color-surface);">
+    <ul class="container-page flex flex-col gap-0.5 py-3">
+      {% set_global nav_on = false %}
+      {% if current_path is defined and current_path == "/" %}{% set_global nav_on = true %}{% endif %}
+      <li><a href="/" {% if nav_on %}aria-current="page" {% endif %}class="block rounded-lg px-3 py-2.5 text-base font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">首页</a></li>
+      {% set_global nav_on = false %}
+      {% if current_path is defined and current_path is starting_with(pat="/archive/") %}{% set_global nav_on = true %}{% endif %}
+      <li><a href="/archive/" {% if nav_on %}aria-current="page" {% endif %}class="block rounded-lg px-3 py-2.5 text-base font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">归档</a></li>
+      {% set_global nav_on = false %}
+      {% if current_path is defined and current_path is starting_with(pat="/tags/") %}{% set_global nav_on = true %}{% endif %}
+      <li><a href="/tags/" {% if nav_on %}aria-current="page" {% endif %}class="block rounded-lg px-3 py-2.5 text-base font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">标签</a></li>
+      {% set_global nav_on = false %}
+      {% if current_path is defined and current_path is starting_with(pat="/categories/") %}{% set_global nav_on = true %}{% endif %}
+      <li><a href="/categories/" {% if nav_on %}aria-current="page" {% endif %}class="block rounded-lg px-3 py-2.5 text-base font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">分类</a></li>
+      {% set_global nav_on = false %}
+      {% if current_path is defined and current_path is starting_with(pat="/about/") %}{% set_global nav_on = true %}{% endif %}
+      <li><a href="/about/" {% if nav_on %}aria-current="page" {% endif %}class="block rounded-lg px-3 py-2.5 text-base font-medium no-underline transition-colors {% if nav_on %}is-active{% else %}is-idle{% endif %}">关于</a></li>
+    </ul>
+  </nav>
+</header>

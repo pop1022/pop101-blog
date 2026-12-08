@@ -1,0 +1,11 @@
+dist/
+tools/
+node_modules/
+.tools/
+.edgeone/
+static/open-graph/
+fonts/vendor/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

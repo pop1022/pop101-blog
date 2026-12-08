@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Zola 0.23.6">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="author" content="{{ config.author }}">
+  <meta name="robots" content="{% block robots %}index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1{% endblock %}">
+  {% block canonical %}<link rel="canonical" href="{{ current_url }}">{% endblock %}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/favicon.svg" color="#9C4221">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1917" media="(prefers-color-scheme: dark)">
+  <style>{% include "partials/fontface.html" %}</style>
+  <link rel="preload" href="/fonts/NotoSansSC-400.0.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="/fonts/Newsreader-700.0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/NotoSerifSC-400.0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="pop101 RSS" href="/rss.xml">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock %}">
+  {% block og_url %}<meta property="og:url" content="{{ current_url }}">{% endblock %}
+  <meta property="og:image" content="{% block og_image %}{{ config.base_url }}/open-graph/default.png{% endblock %}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{% block image_alt %}{{ config.title }}{% endblock %}">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock %}">
+  <meta name="twitter:image" content="{% block twitter_image %}{{ config.base_url }}/open-graph/default.png{% endblock %}">
+  {% block extra_meta %}{% endblock %}
+  {% block json_ld %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ config.title | json_encode | safe }},"url":{{ (config.base_url ~ "/") | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"inLanguage":"zh-CN","publisher":{"@type":"Person","name":{{ config.author | json_encode | safe }},"url":{{ (config.base_url ~ "/about/") | json_encode | safe }}{% if config.extra.github %},"sameAs":[{{ config.extra.github | json_encode | safe }}]{% endif %}}}</script>
+  {% endblock %}
+  <script>
+    (function () {
+      var isDark =
+        localStorage.theme === 'dark' ||
+        (!('theme' in localStorage) &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.classList.toggle('dark', isDark);
+      root.dataset.theme = isDark ? 'rose-pine-moon' : 'rose-pine-dawn';
+      root.dataset.pfTheme = isDark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="skip-link">跳到主要内容</a>
+  {% include "partials/header.html" %}
+  <main id="main" class="flex-1" tabindex="-1" data-pagefind-body>
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  <pagefind-modal reset-on-close></pagefind-modal>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

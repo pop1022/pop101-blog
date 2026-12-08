@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %} · {{ config.title }}{% endblock %}
+{% block og_title %}{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %} · {{ config.title }}{% endblock %}
+{% block twitter_title %}{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %} · {{ config.title }}{% endblock %}
+{% block description %}{% if taxonomy.name == "tags" %}pop101 博客的全部标签。{% else %}pop101 博客的全部分类。{% endif %}{% endblock %}
+{% block og_description %}{% if taxonomy.name == "tags" %}pop101 博客的全部标签。{% else %}pop101 博客的全部分类。{% endif %}{% endblock %}
+{% block twitter_description %}{% if taxonomy.name == "tags" %}pop101 博客的全部标签。{% else %}pop101 博客的全部分类。{% endif %}{% endblock %}
+{% block image_alt %}{% if taxonomy.name == "tags" %}标签{% else %}分类{% endif %}{% endblock %}
+
+{% block content %}
+{% set_global total = 0 %}
+{% for term in terms %}
+  {% set_global total = total + term.pages | length %}
+{% endfor %}
+<div class="container-page py-10 sm:py-14">
+  <header class="mb-8 sm:mb-10">
+    {% if taxonomy.name == "tags" %}
+    <h1 class="page-heading">标签</h1>
+    <p class="page-sub">共 {{ terms | length }} 个标签，{{ total }} 次标注。</p>
+    {% else %}
+    <h1 class="page-heading">分类</h1>
+    <p class="page-sub">共 {{ terms | length }} 个分类，{{ total }} 篇文章。</p>
+    {% endif %}
+  </header>
+  {% if terms | length == 0 %}
+    {% if taxonomy.name == "tags" %}
+    <p class="card p-8 text-center" style="color: var(--color-text-muted);">还没有任何标签。</p>
+    {% else %}
+    <p class="card p-8 text-center" style="color: var(--color-text-muted);">还没有任何分类。</p>
+    {% endif %}
+  {% elif taxonomy.name == "tags" %}
+  <ul class="flex flex-wrap gap-3">
+    {{ <sorted_terms terms={terms} kind="cloud-tag" /> }}
+  </ul>
+  {% else %}
+  <ul class="grid gap-3 sm:grid-cols-2">
+    {{ <sorted_terms terms={terms} kind="grid-cat" /> }}
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}

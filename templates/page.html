@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block og_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block twitter_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block description %}{{ page.description or config.description }}{% endblock %}
+{% block og_description %}{{ page.description or config.description }}{% endblock %}
+{% block twitter_description %}{{ page.description or config.description }}{% endblock %}
+{% block image_alt %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<div class="container-page py-10 sm:py-14">
+  <header class="mb-8 sm:mb-10">
+    <h1 class="page-heading">{{ page.title }}</h1>
+    {% if page.description %}<p class="page-sub">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ page.content | safe }}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+# 统一成 LF：脚本要能在 GitHub Actions 的 Linux 上跑，CRLF 会让 bash 直接报错
+* text=auto eol=lf
+
+*.woff2 binary
+*.ttf binary
+*.png binary
+*.zip binary

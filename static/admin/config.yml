@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# pop101 的网页后台（Sveltia CMS）。它不依赖服务器：浏览器直接调 GitHub API，
+# 把编辑结果 commit 进仓库，再由构建流程发布。
+#
+# 用之前要做三件事：
+#   1. 把 repo 改成你自己的仓库（下面 pop1022/pop101-blog 是占位）
+#   2. 访问 https://pop101.top/admin/ ，登录方式选 Access Token
+#   3. token 用 GitHub 细粒度令牌，只勾这一个仓库的 Contents: Read and write
+
+backend:
+  name: github
+  repo: pop1022/pop101-blog
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "内容：新增 {{collection}} {{path}}"
+    update: "内容：更新 {{collection}} {{path}}"
+    delete: "内容：删除 {{collection}} {{path}}"
+    uploadMedia: "媒体：上传 {{path}}"
+    deleteMedia: "媒体：删除 {{path}}"
+
+site_url: https://pop101.top
+display_url: https://pop101.top
+logo:
+  src: /favicon.svg
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: content/posts
+    create: true
+    delete: true
+    extension: md
+    format: yaml-frontmatter
+    identifier_field: title
+    summary: "{{title}}　{{date}}"
+    sortable_fields: [date, title]
+    view_groups:
+      - { label: 年份, field: date, pattern: "\\d{4}" }
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - {
+          name: description,
+          label: 摘要,
+          widget: text,
+          hint: 列表卡片、SEO、OG 图都用这一段，一句话说清文章讲什么,
+        }
+      - {
+          name: date,
+          label: 发布日期,
+          widget: datetime,
+          type: date,
+          hint: 只填日期。网址不会跟着变，改了日期也不用担心链接失效,
+        }
+      - { name: updated, label: 更新日期, widget: datetime, type: date, required: false }
+      - {
+          name: draft,
+          label: 草稿,
+          widget: boolean,
+          default: false,
+          required: false,
+          hint: 打开后不会进入构建产物，本地构建和线上都不会出现,
+        }
+      - name: taxonomies
+        label: 分类与标签
+        widget: object
+        fields:
+          - {
+              name: categories,
+              label: 分类,
+              widget: list,
+              required: false,
+              default: [随笔],
+              hint: 只放一个，比如「随笔」。留空显示为「未分类」,
+            }
+          - { name: tags, label: 标签, widget: list, required: false }
+      - name: extra
+        label: 其它
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: cover, label: 封面图, widget: image, required: false }
+      - {
+          name: body,
+          label: 正文,
+          widget: markdown,
+          hint: 文件名就是网址。想改网址请用英文短名，别用中文,
+        }
+
+  - name: pages
+    label: 页面
+    files:
+      - name: home
+        label: 首页（站点标题和描述）
+        file: content/_index.md
+        fields:
+          - { name: title, label: 站名, widget: string }
+          - { name: description, label: 站点描述, widget: text }
+          - { name: template, label: 模板, widget: hidden, default: index.html }
+      - name: about
+        label: 关于页
+        file: content/about.md
+        fields:
+          - { name: title, label: 标题, widget: string }
+          - {
+              name: description,
+              label: 自我介绍,
+              widget: text,
+              hint: 这段话会同时出现在关于页和首页侧栏,
+            }
+          - { name: template, label: 模板, widget: hidden, default: about.html }
+      - name: archive
+        label: 归档页
+        file: content/archive.md
+        fields:
+          - { name: title, label: 标题, widget: string }
+          - { name: description, label: 描述, widget: text }
+          - { name: template, label: 模板, widget: hidden, default: archive.html }

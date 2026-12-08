@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block og_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block twitter_title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block twitter_description %}{{ page.description }}{% endblock %}
+{% block image_alt %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<div class="container-page py-10 sm:py-14">
+  <div class="mx-auto w-full max-w-[46rem]">
+    <header class="mb-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      <div class="about-mark" role="img" aria-label="pop101 文字标志">pop101</div>
+      <div>
+        <h1 class="page-heading">pop</h1>
+        <p class="page-sub">@pop101</p>
+      </div>
+    </header>
+    <section class="mb-10">
+      <p class="text-base leading-relaxed sm:text-[1.0625rem]" style="color: var(--color-text);">{{ page.description }}</p>
+    </section>
+    <section aria-labelledby="about-points" class="mb-10">
+      <h2 id="about-points" class="mb-4 text-sm font-semibold uppercase tracking-wider" style="color: var(--color-text-subtle);">关于我</h2>
+      <ul class="card divide-y p-2" style="border-color: var(--color-border);">
+        {% for point in config.extra.points %}
+        <li class="flex items-start gap-3 px-3 py-3.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--color-brand);" aria-hidden="true"></span>
+          <span class="leading-relaxed" style="color: var(--color-text-muted);">{{ point }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section aria-labelledby="about-links">
+      <h2 id="about-links" class="mb-4 text-sm font-semibold uppercase tracking-wider" style="color: var(--color-text-subtle);">找到我</h2>
+      <ul class="flex flex-wrap gap-3">
+        <li>
+          <a href="{{ config.extra.github }}" class="card card-interactive flex items-center gap-2.5 px-4 py-2.5 no-underline" rel="me noopener" target="_blank">
+            {{ <icon_github cls="h-5 w-5 shrink-0" /> }}
+            <span class="text-sm font-medium" style="color: var(--color-text);">GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:{{ config.extra.email }}" class="card card-interactive flex items-center gap-2.5 px-4 py-2.5 no-underline" rel="me noopener" target="_blank">
+            {{ <icon_mail cls="h-5 w-5 shrink-0" /> }}
+            <span class="text-sm font-medium" style="color: var(--color-text);">邮箱</span>
+          </a>
+        </li>
+        <li>
+          <a href="/rss.xml" class="card card-interactive flex items-center gap-2.5 px-4 py-2.5 no-underline">
+            {{ <icon_rss cls="h-5 w-5 shrink-0" /> }}
+            <span class="text-sm font-medium" style="color: var(--color-text);">RSS</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

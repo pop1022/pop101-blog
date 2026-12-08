@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set posts_section = get_section(path="posts/_index.md") %}
+{% set posts = posts_section.pages %}
+{% set tags_tax = get_taxonomy(kind="tags") %}
+{% set cats_tax = get_taxonomy(kind="categories") %}
+<div class="home-shell">
+  <section class="hero-banner" aria-labelledby="hero-title">
+    <p class="hero-kicker">{{ config.extra.kicker }}</p>
+    <h1 id="hero-title" class="hero-title">{{ config.title }}</h1>
+    <p class="hero-tagline">{{ config.extra.tagline }}</p>
+  </section>
+  <div class="home-layout">
+    <section class="profile-card" aria-labelledby="profile-name">
+      <div class="profile-mark" role="img" aria-label="pop101 文字标志">pop101</div>
+      <h2 id="profile-name" class="profile-name">pop101</h2>
+      <p class="profile-intro">{{ config.extra.intro }}</p>
+      <ul class="profile-links">
+        <li><a href="{{ config.extra.github }}" class="profile-link" rel="me noopener" target="_blank">{{ <icon_github cls="h-4 w-4 shrink-0" /> }}<span>GitHub</span></a></li>
+        <li><a href="mailto:{{ config.extra.email }}" class="profile-link" rel="me noopener" target="_blank">{{ <icon_mail cls="h-4 w-4 shrink-0" /> }}<span>邮箱</span></a></li>
+        <li><a href="/rss.xml" class="profile-link">{{ <icon_rss cls="h-4 w-4 shrink-0" /> }}<span>RSS</span></a></li>
+      </ul>
+    </section>
+    <section class="home-posts" aria-labelledby="latest-heading">
+      <h2 id="latest-heading" class="home-posts-heading">全部文章</h2>
+      {% if posts | length == 0 %}
+      <p class="card p-8 text-center" style="color: var(--color-text-muted);">还没有已发布的文章。</p>
+      {% else %}
+      <div class="flex flex-col gap-4">
+        {% for page in posts %}
+        {{ <post_card page={page} /> }}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    <div class="home-widgets">
+      <section class="sidebar-block" aria-labelledby="sidebar-categories">
+        <h2 id="sidebar-categories" class="sidebar-heading">分类</h2>
+        {% if cats_tax.items | length == 0 %}
+        <p class="sidebar-empty">还没有分类。</p>
+        {% else %}
+        <ul class="sidebar-list">
+          {{ <sorted_terms terms={cats_tax.items} kind="sidebar-cat" /> }}
+        </ul>
+        {% endif %}
+      </section>
+      <section class="sidebar-block" aria-labelledby="sidebar-tags">
+        <h2 id="sidebar-tags" class="sidebar-heading">标签</h2>
+        {% if tags_tax.items | length == 0 %}
+        <p class="sidebar-empty">还没有标签。</p>
+        {% else %}
+        <ul class="sidebar-tags">
+          {{ <sorted_terms terms={tags_tax.items} kind="sidebar-tag" /> }}
+        </ul>
+        {% endif %}
+      </section>
+      <p class="sidebar-archive"><a href="/archive/" class="sidebar-archive-link">按年月归档</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
