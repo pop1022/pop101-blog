@@ -115,6 +115,8 @@ extra:
 edgeone makers deploy dist -n pop101-blog -a overseas -e production --skip-ai-gateway-sync --json
 ```
 
+`static/edgeone.json` 会被复制到 `dist/`，交给 EdgeOne 决定响应头和边缘缓存：字体 / OG 图缓存 30 天，`/js` 缓存 1 天，Pagefind 资源缓存 1 年，HTML 仍然每次校验。改完这个文件要重新部署才生效。
+
 ## 字体
 
 `fonts/src/` 是原始子集：Newsreader、Noto Serif SC（思源宋体）、Noto Sans SC（思源黑体）。许可证在 `fonts/LICENSES/`。

@@ -42,15 +42,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 登录 EdgeOne
-        if: env.EDGEONE_TOKEN != ''
-        run: npx -y edgeone@1 login -t "$EDGEONE_TOKEN"
-
       - name: 发布到 EdgeOne
         if: env.EDGEONE_TOKEN != ''
         run: |
           npx -y edgeone@1 makers deploy dist \
-            -n pop101-blog -a overseas -e production \
+            -n pop101-blog -a overseas -e production -t "$EDGEONE_TOKEN" \
             --skip-ai-gateway-sync --json
 
       - name: 跳过发布的提示
