@@ -1,9 +1,8 @@
 # 推送即部署：main 分支有提交时，在 GitHub 上构建，再用 EdgeOne CLI 发布。
 #
-# 启用前在仓库 Settings 里做两件事：
-#   Secrets  -> EDGEONE_TOKEN   （腾讯云 EdgeOne 控制台的 API Token，CLI 非交互登录用）
-#   Secrets  -> 不需要 GitHub token，Actions 自带的够用
-# 然后在 EdgeOne 控制台确认项目名是 pop101-blog、节点在海外。
+# 启用部署前在仓库 Settings → Secrets and variables → Actions 里加一个 secret：
+#   EDGEONE_TOKEN   —— 腾讯云 EdgeOne 控制台的 API Token
+# 没配也能跑：构建照做、检查照过，只是最后跳过发布，不会标红。
 #
 # 不想用自动部署就删掉这个文件，本机构建 + 手动 deploy 一样能发。
 
@@ -22,8 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      EDGEONE_TOKEN: ${{ secrets.EDGEONE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,17 +43,18 @@ jobs:
           node-version: '20'
 
       - name: 登录 EdgeOne
-        env:
-          EDGEONE_TOKEN: ${{ secrets.EDGEONE_TOKEN }}
-        run: |
-          if [ -z "$EDGEONE_TOKEN" ]; then
-            echo "缺少 EDGEONE_TOKEN，跳过部署" >&2
-            exit 1
-          fi
-          npx -y edgeone@1 login -t "$EDGEONE_TOKEN"
+        if: env.EDGEONE_TOKEN != ''
+        run: npx -y edgeone@1 login -t "$EDGEONE_TOKEN"
 
       - name: 发布到 EdgeOne
+        if: env.EDGEONE_TOKEN != ''
         run: |
           npx -y edgeone@1 makers deploy dist \
             -n pop101-blog -a overseas -e production \
             --skip-ai-gateway-sync --json
+
+      - name: 跳过发布的提示
+        if: env.EDGEONE_TOKEN == ''
+        run: |
+          echo "没有配置 EDGEONE_TOKEN，本次只构建不发布。" >> $GITHUB_STEP_SUMMARY
+          echo "要上线：仓库 Settings → Secrets and variables → Actions → New repository secret" >> $GITHUB_STEP_SUMMARY
