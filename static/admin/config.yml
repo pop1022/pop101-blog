@@ -84,6 +84,7 @@ collections:
         widget: object
         required: false
         collapsed: true
+        default: {}
         fields:
           - { name: cover, label: 封面图, widget: image, required: false }
       - {

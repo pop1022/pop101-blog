@@ -12,14 +12,18 @@ make build-win      # Windows（powershell 跑 scripts/build.ps1）
 两条命令等价，都会：
 
 1. 准备 Zola 0.23.6 和 Pagefind 1.6 Extended（没有的话下载到 `tools/bin/`）
-2. `scripts/split_fonts.py` 把字体按站内用字切片，生成带 `unicode-range` 的 `templates/partials/fontface.html`
-3. 用思源宋体子集生成 `/open-graph/*.png`
-4. `zola build`（开了 `minify_html`），输出到 `dist/`
-5. `scripts/finalize.py`：内联 CSS、百分号编码中文链接、写 `sitemap-index.xml` / `sitemap-0.xml`（博客文章带 `lastmod`）、修 RSS 日期
-6. `pagefind --site dist`
-7. `scripts/check_links.py`：内部链接、旧 URL、内联 CSS 里的字体地址、Pagefind 中文索引全查一遍
+2. `scripts/normalize_content.py` 修掉网页后台写出来的 `extra: null` / `tags: null`（Zola 不收 null）
+3. `scripts/split_fonts.py` 把字体按站内用字切片，生成带 `unicode-range` 的 `templates/partials/fontface.html`
+4. 用思源宋体子集生成 `/open-graph/*.png`
+5. `zola build`（开了 `minify_html`），输出到 `dist/`
+6. 构建后再按产物补齐 OG 图并删掉没人引用的旧图（Zola 会把中文标题转成拼音路径，名字对不上时这一步兜住）
+7. `scripts/finalize.py`：内联 CSS、百分号编码中文链接、写 `sitemap-index.xml` / `sitemap-0.xml`（博客文章带 `lastmod`）、修 RSS 日期
+8. `pagefind --site dist`
+9. `scripts/check_links.py`：内部链接、旧 URL、内联 CSS 里的字体地址、og:image 是否缺图、Pagefind 中文索引全查一遍
 
 依赖 Python 3 + Pillow + fonttools（含 brotli）。缺依赖时脚本会尝试 `pip install --user`。
+
+`scripts/build.ps1` 全 ASCII，不带 BOM，Windows PowerShell 5.1 直接能跑；改它的时候别加中文，否则容易因为编码把解析器搞崩。
 
 ## 预览
 
@@ -68,6 +72,18 @@ extra:
 `draft: true` 默认不会进入 `dist/`。改完再跑一次 `make build`。
 
 新文章里出现生僻字时，跑一次 `make fonts` 重建字体切片；没重建也不会乱码，会回退到系统字体。
+
+### 文件名和网址
+
+文件名就是网址，Zola 会按拼音转写中文：
+
+| 文件名 | 网址 |
+| --- | --- |
+| `hello-pop101.md` | `/posts/hello-pop101/` |
+| `你好.md` | `/posts/ni-hao/` |
+| `2026-12-08-考研计划.md` | `/posts/2026-12-08-kao-yan-ji-hua/` |
+
+所以后台里「正文」那个文件名字段用中文没关系，网址会自动变成拼音，不会出现一长串 `%E4%BD%A0`。OG 图跟着真实网址走，构建时会自动补齐，不用手管。
 
 ## 网页后台（不装编辑器也能写）
 

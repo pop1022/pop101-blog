@@ -54,11 +54,13 @@ ensure_module() {
 ensure_module PIL pillow
 ensure_module fontTools "fonttools[woff]"
 
+python3 scripts/normalize_content.py
 python3 scripts/split_fonts.py
 python3 scripts/og_images.py
 export LC_ALL=C
 export LANG=C
 "$ROOT/tools/bin/zola" build
+python3 scripts/og_images.py --dist
 python3 scripts/finalize.py
 "$ROOT/tools/bin/pagefind" --site dist
 python3 scripts/check_links.py

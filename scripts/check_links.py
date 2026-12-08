@@ -156,6 +156,20 @@ def main() -> None:
             if not resolve(url.split("?")[0].split("#")[0]).is_file():
                 broken.append(f"{html.relative_to(DIST)} css -> {url}")
 
+    # og:image 指向的文件必须真的存在：Zola 会按 slugify 改写页面路径，名字很容易对不上
+    for html in DIST.rglob("*.html"):
+        if "pagefind" in html.parts:
+            continue
+        text = html.read_text(encoding="utf-8")
+        for tag in re.findall(r"<meta[^>]*og:image[^>]*>", text):
+            match = re.search(r'content=["\']?([^"\'>\s]+)', tag)
+            if not match:
+                continue
+            url = match.group(1)
+            path = urlsplit(url).path if "://" in url else url
+            if path.startswith("/open-graph/") and not resolve(path).is_file():
+                broken.append(f"{html.relative_to(DIST)} og:image 缺图 -> {url}")
+
     indexed = False
     for fragment in (DIST / "pagefind").rglob("*"):
         if not fragment.is_file():
