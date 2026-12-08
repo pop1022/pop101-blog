@@ -92,8 +92,8 @@ def write_sitemaps(entries: list[tuple[str, str]]) -> None:
         f"<sitemap><loc>{BASE}/sitemap-0.xml</loc></sitemap>"
         "</sitemapindex>"
     )
-    (DIST / "sitemap-0.xml").write_text(urlset, encoding="utf-8")
-    (DIST / "sitemap-index.xml").write_text(index, encoding="utf-8")
+    (DIST / "sitemap-0.xml").write_text(urlset, encoding="utf-8", newline="\n")
+    (DIST / "sitemap-index.xml").write_text(index, encoding="utf-8", newline="\n")
 
 
 def fix_rss_dates() -> None:

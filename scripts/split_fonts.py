@@ -172,7 +172,7 @@ def main() -> None:
                 % (family, dest.name, weight, urange)
             )
 
-    PARTIAL.write_text("\n".join(blocks) + "\n", encoding="utf-8")
+    PARTIAL.write_text("\n".join(blocks) + "\n", encoding="utf-8", newline="\n")
     print(f"写出 {PARTIAL.relative_to(ROOT)}（{len(blocks)} 条 @font-face）")
 
 
