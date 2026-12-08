@@ -135,6 +135,7 @@ def build_slices(src: Path, family: str, weight: str, freq: Counter[str], keep_l
         options.recalc_bounds = True
         options.drop_tables = []
         font = TTFont(src)
+        font.recalcTimestamp = False  # 不更新 head.modified，保证同样的输入出同样的字节
         subsetter = subset.Subsetter(options=options)
         subsetter.populate(unicodes=chars)
         subsetter.subset(font)
